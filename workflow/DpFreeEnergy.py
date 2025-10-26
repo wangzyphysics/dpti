@@ -98,7 +98,7 @@ def NPT_sim(job_work_dir):
         command="lmp -i in.lammps",
         task_work_path="./",
         forward_files=["in.lammps", "*lmp", "graph.pb"],
-        backward_files=["log.lammps", "dump.equi"],
+        backward_files=["log.lammps", "dump.equi", "*.lmp"],
     )  # Files to transfer forward and backwards
     context = get_current_context()
     submission = get_empty_submission(job_work_dir, context=context)
@@ -160,7 +160,7 @@ def NVT_sim(job_work_dir):
         command="lmp -i in.lammps",
         task_work_path="./",
         forward_files=["in.lammps", "*lmp", "graph.pb"],
-        backward_files=["log.lammps"],
+        backward_files=["log.lammps", "*.lmp", "dump.equi"],
     )
     submission.register_task_list([task])
     submission.run_submission()
@@ -237,7 +237,8 @@ def HTI_sim(job_work_dir):
             command="lmp -i in.lammps",
             task_work_path=ii,
             forward_files=["in.lammps", "*lmp", "graph.pb"],
-            backward_files=["log.lammps"],
+            # backward_files=["log.lammps"],
+            backward_files=["log.lammps", "out.lmp", "*out"],
         )
         for ii in task_dir_list
     ]
@@ -323,7 +324,7 @@ def TI_sim(job_work_dir):
             command="lmp -i in.lammps",
             task_work_path=ii,
             forward_files=["in.lammps", "*lmp", "graph.pb"],
-            backward_files=["log.lammps"],
+            backward_files=["log.lammps", "*.lmp", "*out"],
         )
         for ii in task_dir_list
     ]
